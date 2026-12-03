@@ -3,6 +3,7 @@
 from pathlib import Path
 import tempfile
 
+# Gate: entry must be 1-200 UTF-8 chars, one line, no trailing newline.
 ENTRY_LINE = "My kid asked where the sun goes at night, so I panicked and told him it has a second family."
 
 
@@ -19,6 +20,8 @@ def write_entry() -> Path:
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding="utf-8",
+            prefix="entry_",
+            suffix=".txt",
             delete=False,
         ) as tmp:
             tmp.write(ENTRY_LINE)
